@@ -1,0 +1,69 @@
+:root {
+  --bg: #080a10;
+  --ink: #fff1e5;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The only visible text in the artwork: a tiny, delicate, slightly distorted
+   lowercase signature at the deep top centre. Nothing else is ever shown. */
+.signature {
+  position: fixed;
+  top: 4.2vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+}
+
+.signature > span {
+  display: inline-block;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 0.6rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.85em;
+  color: rgba(255, 241, 229, 0.68);
+  filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.75));
+}
+
+@media (max-width: 640px) {
+  .signature > span {
+    font-size: 0.5rem;
+    letter-spacing: 0.7em;
+  }
+}
